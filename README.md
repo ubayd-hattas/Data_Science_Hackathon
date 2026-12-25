@@ -1,8 +1,33 @@
 # Madrid to Amsterdam Building Age Transfer
 
-This repository contains the frozen final submission for the UCT building-age transfer challenge. A 500-tree balanced Random Forest is trained on Madrid labels and reused in Amsterdam through a fixed two-tier adaptation rule. All Amsterdam scores reported here are internal development results on the supplied data, not organiser held-out scores.
+Team entry for the Hack4Dev Data Science Hackathon, September 2026. **Winner, Best Performance Under Low Data Conditions.**
 
-## Final reproduced results
+The task: estimate which of four construction-age groups dominates a 30 m Landsat patch, using about 40 years of satellite observations. Models learn from Madrid and are then used in Amsterdam, with few Amsterdam labels or none.
+
+Team: Alex Bezuidenhout, Israel Sadiki, Samson Okuthe and Ubayd Hattas.
+
+## Team results
+
+The team's best scores come from the pipeline on the [`israel-transfer-pipeline` branch](https://github.com/ubayd-hattas/Data_Science_Hackathon/tree/israel-transfer-pipeline), committed by Israel Sadiki. They are in [`results/deliverable_table.csv`](https://github.com/ubayd-hattas/Data_Science_Hackathon/blob/israel-transfer-pipeline/results/deliverable_table.csv).
+
+| Setting | Macro F1 |
+|---|---:|
+| Madrid, 5x5 cross-validation | 0.664 +/- 0.004 |
+| Amsterdam, no labels, no adaptation | 0.358 |
+| Amsterdam, no labels, class-conditional CORAL | **0.651** |
+| Amsterdam, 5 labels per class | 0.662 +/- 0.003 |
+| Amsterdam, 25 labels per class | 0.677 +/- 0.006 |
+| Amsterdam, 50 labels per class | 0.704 +/- 0.009 |
+| Amsterdam, 100 labels per class | 0.721 +/- 0.007 |
+| Amsterdam, 200 labels per class | 0.737 +/- 0.005 |
+
+Read the rows with labels as an upper bound. The random split often puts labelled and scored pixels side by side, and a spatial-block re-run put about half of the gain from labels down to that. The 0.651 result uses no Amsterdam labels, so it is not affected.
+
+All scores in this README are the team's own evaluation on the supplied data, not the organisers' held-out scores.
+
+## This branch
+
+`main` holds a separate, earlier pipeline that scores lower. A 500-tree balanced Random Forest is trained on Madrid labels and reused in Amsterdam through a fixed two-tier adaptation rule. The rest of this README covers this pipeline only.
 
 | Labels per Amsterdam class | Frozen branch | Macro F1 mean | Population SD |
 |---:|---|---:|---:|
